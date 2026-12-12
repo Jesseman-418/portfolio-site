@@ -29,6 +29,10 @@ I founded [Meridius](https://meridius.shop/) to provide AI services and workflow
 
 During my **2025 engineering internship at Hyundai Motor India**, I analysed welding robot sensor data and built a dashboard for ISO audit preparation. I graduated from VIT Chennai in 2026 with a B.Tech in Computer Science and Engineering specialising in AI and Robotics.
 
+### Campus leadership
+
+At the VIT Chennai Sports Club, I progressed from marketing team member to **Marketing Lead** and then **Club Executive** in my final year. I helped organise the E-Summit, hackathons, sports tournaments and cultural events. At VOYAGE 2024, I led marketing and crowd management.
+
 ## Running the portfolio
 
 From the repository root, install the locked dependencies and start Next.js.
