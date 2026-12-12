@@ -93,8 +93,7 @@ h1 em{font:550 .88em/.96 Hand,cursive;display:inline-block;transform:rotate(-5de
 .sticker{animation:float-skill 3.2s ease-in-out var(--phase) infinite alternate}
 .sticker:nth-child(even){animation-duration:3.8s}
 .people{align-items:baseline}
-.people ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:0 0 14px;font-weight:600;color:var(--brand)}
-.people p{max-width:72ch}
+.people ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:0;font-weight:600;color:var(--brand)}
 .sticker:hover{animation-play-state:paused;transform:rotate(0) translateY(-4px) scale(1.05)}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .panel,.paper{border-radius:23px;background:#16161cdb;padding:clamp(24px,3.7vw,53px)}
