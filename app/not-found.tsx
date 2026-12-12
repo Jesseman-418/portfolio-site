@@ -1,6 +1,6 @@
 export default function NotFound() {
   return (
-    <main style={{ minHeight: "100svh", background: "#111210", color: "#f2f0e8", display: "grid", placeItems: "center", padding: 24, fontFamily: "Arial, sans-serif" }}>
+    <main style={{ boxSizing: "border-box", minHeight: "100svh", background: "#111210", color: "#f2f0e8", display: "grid", placeItems: "center", padding: 24, fontFamily: "Arial, sans-serif" }}>
       <div style={{ maxWidth: 600, width: "100%" }}>
         <a href="/" style={{ color: "#d8f06a", fontFamily: "monospace", fontSize: 12, letterSpacing: ".12em", textDecoration: "none" }}>JESSEMAN DEVAMIRTHAM</a>
         <p style={{ color: "#d8f06a", fontFamily: "monospace", fontSize: 11, marginTop: 90 }}>404 / PAGE NOT FOUND</p>
