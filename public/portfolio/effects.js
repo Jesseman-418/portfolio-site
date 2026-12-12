@@ -100,19 +100,23 @@ const wave=waves.getContext('2d');
 let pointer=null, nodes=[], time=0;
 const root=document.documentElement;
 const crest=document.querySelector('#crest-cursor');
-root.classList.toggle('stream',new URLSearchParams(location.search).get('cursor')==='stream');
+const streamCursor=new URLSearchParams(location.search).get('cursor')==='stream';
+root.classList.toggle('stream',streamCursor);
 function resetPointer(){
   pointer=null;
-  root.classList.remove('tracking');
+  if(streamCursor)root.classList.remove('tracking');
 }
 function trackPointer(e){
   if(e.pointerType!=='mouse')return resetPointer();
-  // Keep the hotspot centred without easing or an extra animation frame.
-  crest.style.transform='translate3d('+(e.clientX-19)+'px,'+(e.clientY-19)+'px,0)';
-  root.classList.add('tracking');
-  if(!reduced.matches)pointer=[e.clientX,e.clientY];
+  const {clientX:x,clientY:y}=e;
+  if(streamCursor){
+    crest.style.transform='translate3d('+(x-19)+'px,'+(y-19)+'px,0)';
+    if(!root.classList.contains('tracking'))root.classList.add('tracking');
+  }
+  if(!reduced.matches)pointer=[x,y];
 }
-document.addEventListener('pointermove',trackPointer,{passive:true});
+const movement=streamCursor && 'onpointerrawupdate' in window ? 'pointerrawupdate' : 'pointermove';
+document.addEventListener(movement,trackPointer,{passive:true});
 document.addEventListener('pointerover',trackPointer,{passive:true});
 document.addEventListener('pointercancel',resetPointer);
 document.documentElement.addEventListener('pointerleave',resetPointer);
