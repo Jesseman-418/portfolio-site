@@ -46,7 +46,7 @@ Open [localhost:3000](http://localhost:3000). Run `npm run build` to check a pro
 
 [Next.js routing](next.config.mjs) serves [the portfolio HTML](public/portfolio/index.html) at `/`. The [stylesheet](public/portfolio/style.css) defines the Blaugrana palette and motion. The [JavaScript](public/portfolio/effects.js) contains the project data, skills and canvas effects. [Portfolio Labs](portfolio-labs/README.md) is a separate application.
 
-The two project rows pause on hover or keyboard focus. Tap a project on touch devices to reveal its links. Reduced-motion preferences start the gallery paused. Desktop browsers use a native FC Barcelona crest cursor with a standard hand on links and buttons. [Streamed preview mode](https://jesseman-dev.vercel.app/?cursor=stream) draws the pointer inside the page for remote viewers.
+The same URL serves phones, tablets and desktops. Swipe either project row on a phone and tap a card for its description, tools, source code and any live demo or paper. On desktop, hover or focus a project to pause both rows and reveal its links. Reduced-motion preferences start the gallery paused. Desktop browsers use a native FC Barcelona crest cursor with a standard hand on links and buttons. [Streamed preview mode](https://jesseman-dev.vercel.app/?cursor=stream) draws the pointer inside the page for remote viewers.
 
 ## Credits
 

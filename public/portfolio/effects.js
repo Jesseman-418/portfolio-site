@@ -41,26 +41,25 @@ function card([name,category,stack,repo,image,url]) {
   </article>`;
 }
 
+const summaries = {
+  'docqa-ai': 'Ask questions about a document and check the source passages behind each answer.',
+  'predictive-maintenance-ml': 'Estimate equipment failure risk from sensor readings and monitor changes in incoming data.',
+  'data-cleaning-env': 'Test how well an AI agent repairs messy records across three difficulty levels.',
+  'adversarial-marl-defense': 'Explore how cooperating agents help a digit classifier recognise deliberately distorted inputs.',
+  'webhook-studio': 'Send signed webhooks, simulate failures and inspect each delivery attempt.',
+  'support-ticket-routing': 'Classify incoming support requests and route them to the right team.',
+  'obelisk-by-meridius': 'Explore a consulting website with interactive case studies, pricing comparisons and a guided enquiry form.',
+  'Contact-Tracing-using-Ball-tree-Algorithm': 'Find potential contacts from time-stamped campus locations using nearest-neighbour search.'
+};
 const gallery = document.querySelector('.gallery');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const lanes = Array.from(document.querySelectorAll('.lane'), (lane,index)=>{
-  const track = lane.querySelector('.track');
-  const set = document.createElement('div');
-  set.className='set';
-  set.innerHTML=projects.slice(index*4,index*4+4).map(card).join('');
-  track.append(set);
-  // Copies keep both edges filled even on a wide monitor.
-  for(let i=0;i<Math.ceil(innerWidth/900);i++){
-    const copy=set.cloneNode(true);
-    copy.setAttribute('aria-hidden','true');
-    copy.querySelectorAll('a,article').forEach(el=>el.tabIndex=-1);
-    track.append(copy);
-  }
-  lane.scrollLeft = index ? set.offsetWidth*.44 : set.offsetWidth*.075;
-  return {lane,set,direction:index?-1:1,carry:0};
-});
+const compact = matchMedia('(max-width: 800px), (pointer: coarse), (hover: none)');
 const pause=document.querySelector('#pause');
-let paused=reduced.matches;
+const details=document.querySelector('#project-details');
+const lanes=Array.from(gallery.querySelectorAll('.lane'),(lane,i)=>({
+  lane, direction:i?-1:1, carry:0, elapsed:i?-2:0
+}));
+let paused=reduced.matches, hovering=false, inView=false;
 function syncButton(){
   pause.classList.toggle('paused',paused);
   pause.title=paused?'Play gallery':'Pause gallery';
@@ -68,23 +67,98 @@ function syncButton(){
 }
 syncButton();
 pause.onclick=()=>{paused=!paused;syncButton()};
-let hovering=false;
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting}).observe(gallery);
+
+function mobileCard(index) {
+  const [name,,,,image]=projects[index];
+  return `<button type="button" class="project glow" data-project="${index}" aria-haspopup="dialog">
+    <img src="/portfolio/media/${image}.webp" alt="" draggable="false">
+    <span class="caption">${name}<span aria-hidden="true">+</span></span>
+  </button>`;
+}
+function renderLanes(){
+  gallery.classList.toggle('compact',compact.matches);
+  hovering=false;
+  lanes.forEach((row,i)=>{
+    const track=row.lane.querySelector('.track');
+    const set=document.createElement('div');
+    set.className='set';
+    set.innerHTML=projects.slice(i*4,i*4+4).map((item,j)=>
+      compact.matches?mobileCard(i*4+j):card(item)).join('');
+    track.replaceChildren(set);
+    // Keep the original set keyboard-accessible and use copies for a seamless wrap.
+    const copies=compact.matches?2:Math.ceil(innerWidth/900);
+    for(let n=0;n<copies;n++){
+      const copy=set.cloneNode(true);
+      copy.setAttribute('aria-hidden','true');
+      copy.querySelectorAll('a,article,button').forEach(el=>el.tabIndex=-1);
+      if(compact.matches && n===0)track.prepend(copy);
+      else track.append(copy);
+    }
+    row.set=set;
+    row.lane.scrollLeft=compact.matches?set.offsetWidth:set.offsetWidth*(i ? .44 : .075);
+  });
+}
+renderLanes();
+compact.addEventListener('change',renderLanes);
 gallery.addEventListener('pointerover',e=>{hovering=e.pointerType==='mouse'});
 gallery.addEventListener('pointerleave',()=>{hovering=false});
-let openCard=null;
 gallery.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse'&&!e.target.closest('a'))e.preventDefault();
+  if(!compact.matches && e.pointerType==='mouse'&&!e.target.closest('a'))e.preventDefault();
 });
-document.addEventListener('click',e=>{
-  if(e.target.closest('a'))return;
-  const selected=e.pointerType==='mouse'?null:e.target.closest('.project');
-  openCard?.classList.remove('open');
-  openCard=selected===openCard?null:selected;
-  openCard?.classList.add('open');
+gallery.addEventListener('click',e=>{
+  const button=e.target.closest('[data-project]');
+  if(!button)return;
+  const [name,category,stack,repo,image,url]=projects[button.dataset.project];
+  const liveLabel=image==='spatial'?'Read paper':'Live demo';
+  details.querySelector('.detail-body').innerHTML=`
+    <img class="detail-image" src="/portfolio/media/${image}.webp" alt="">
+    <div class="detail-copy">
+      <small>${category}</small><h2 id="project-title">${name}</h2>
+      <p>${summaries[repo]}</p><p class="technology">${stack}</p>
+      <div class="actions"><a class="primary" href="https://github.com/Jesseman-418/${repo}"><img src="/portfolio/logos/github.svg" alt="">GitHub <span class="arrow" aria-hidden="true">→</span></a>
+      ${url?`<a href="${url}">${liveLabel} <span class="arrow" aria-hidden="true">→</span></a>`:''}</div>
+    </div>`;
+  details.showModal();
+  details.scrollTop=0;
 });
+details.querySelector('button').onclick=()=>details.close();
+details.addEventListener('click',e=>{if(e.target===details)details.close()});
+details.addEventListener('close',()=>{for(const row of lanes)row.elapsed=Math.min(0,row.elapsed)});
+
+// Native horizontal scrolling keeps vertical page gestures and pinch zoom available.
+for(const row of lanes){
+  const {lane}=row;
+  let settle;
+  lane.addEventListener('touchstart',()=>{row.touching=true},{passive:true});
+  const release=()=>{row.touching=false;row.elapsed=-1};
+  lane.addEventListener('touchend',release,{passive:true});
+  lane.addEventListener('touchcancel',release,{passive:true});
+  lane.addEventListener('scroll',()=>{
+    if(!compact.matches)return;
+    row.elapsed=Math.min(0,row.elapsed);
+    clearTimeout(settle);
+    settle=setTimeout(()=>{
+      if(!compact.matches||row.touching||details.open)return;
+      const width=row.set.getBoundingClientRect().width;
+      if(lane.scrollLeft<width-1)lane.scrollLeft+=width;
+      else if(lane.scrollLeft>=2*width-1)lane.scrollLeft-=width;
+    },220);
+  },{passive:true});
+}
 function slide(dt){
-  if(paused||openCard||hovering||gallery.contains(document.activeElement))return;
+  if(!inView||paused||details.open||hovering||gallery.querySelector(':focus-visible'))return;
   for(const row of lanes){
+    if(compact.matches){
+      if(row.touching)continue;
+      row.elapsed+=dt;
+      if(row.elapsed>=4.6){
+        const step=row.set.getBoundingClientRect().width/row.set.childElementCount;
+        row.lane.scrollBy({left:row.direction*step,behavior:reduced.matches?'instant':'smooth'});
+        row.elapsed=0;
+      }
+      continue;
+    }
     row.carry+=dt*60;
     const pixels=Math.floor(row.carry);
     row.carry-=pixels;
@@ -97,7 +171,7 @@ const field=document.querySelector('#field');
 const waves=document.querySelector('#waves');
 const ctx=field.getContext('2d');
 const wave=waves.getContext('2d');
-let pointer=null, nodes=[], time=0;
+let pointer=null, nodes=[], time=0, touchLight=null;
 const root=document.documentElement;
 const crest=document.querySelector('#crest-cursor');
 const streamCursor=new URLSearchParams(location.search).get('cursor')==='stream';
@@ -115,6 +189,10 @@ function trackPointer(e){
   }
   if(!reduced.matches)pointer=[x,y];
 }
+// A short touch response replaces the mouse glow on phones.
+document.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'&&!reduced.matches)touchLight={x:e.clientX,y:e.clientY,start:time};
+},{passive:true});
 const movement=streamCursor && 'onpointerrawupdate' in window ? 'pointerrawupdate' : 'pointermove';
 document.addEventListener(movement,trackPointer,{passive:true});
 document.addEventListener('pointerover',trackPointer,{passive:true});
@@ -137,11 +215,15 @@ function resize(){
 function drawField(){
   ctx.clearRect(0,0,innerWidth,innerHeight);
   const points=nodes.map(([x,y,p])=>[x+12*Math.cos(time*.24+p),y+10*Math.sin(time*.29+p)]);
-  if(pointer){
-    const [x,y]=pointer;
+  if(touchLight && (time-touchLight.start>.55 || reduced.matches))touchLight=null;
+  const lightPoint=pointer || (touchLight && [touchLight.x,touchLight.y]);
+  if(lightPoint){
+    const [x,y]=lightPoint;
+    ctx.save();
+    if(!pointer)ctx.globalAlpha=1-(time-touchLight.start)/.55;
     const g=ctx.createRadialGradient(x,y,0,x,y,216);
     g.addColorStop(0,x<innerWidth/2?'#3077ff35':'#ca145634');
-    g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-216,y-216,432,432);
+    g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-216,y-216,432,432);ctx.restore();
   }
   points.forEach(([x,y],i)=>{
     ctx.fillStyle='#d4dafa4a';ctx.fillRect(x,y,1.6,1.6);
@@ -176,11 +258,12 @@ function drawWaves(){
 let last=0;
 function animate(now){
   const elapsed=now-last;
-  if(elapsed>=16){
+  if(elapsed>=(compact.matches?32:16)){
     const dt=Math.min(.08,elapsed/1000);
     last=now;slide(dt);
-    if(!reduced.matches){
-      time+=dt;drawField();
+    if(!reduced.matches && !details.open){
+      time+=dt;
+      drawField();
       if(scrollY<waves.clientHeight+140)drawWaves();
     }
   }
