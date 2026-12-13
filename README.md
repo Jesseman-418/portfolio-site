@@ -4,7 +4,7 @@
 
 [Visit my portfolio](https://jesseman-dev.vercel.app/) · [Read my IEEE paper](https://doi.org/10.1109/ICNWC60771.2024.10537381) · [Connect on LinkedIn](https://www.linkedin.com/in/njd-jesse/)
 
-I build retrieval systems that show their sources, environments for evaluating AI agents, and APIs that flag uncertain predictions. I’m looking for AI-native engineering roles where I can own a feature from the first experiment through deployment.
+I started in full-stack development and now focus on applied AI. I build document search tools that cite their sources, test how well agents clean messy data, and use my background in APIs and interfaces to make those systems usable.
 
 ## Selected AI projects
 
@@ -18,6 +18,8 @@ I build retrieval systems that show their sources, environments for evaluating A
 
 ## More work
 
+- [ApplyPilot](https://github.com/Jesseman-418/applypilot-ai-agent) matches job requirements to past projects and helps applicants draft outreach they can review and edit. The preview works without a model. An optional AI mode uses tool calling to check project evidence.
+- [ShadowOS](https://github.com/Jesseman-418/ShadowOS) coordinates five agents to find creators, research their work, draft and send personalised emails, and analyse replies.
 - [Ticket routing](https://github.com/Jesseman-418/support-ticket-routing) classifies support requests using TF-IDF and logistic regression behind a FastAPI endpoint.
 - [Webhook Studio](https://github.com/Jesseman-418/webhook-studio) signs events, retries failed deliveries and records each attempt using Go and TypeScript.
 - [Contact tracing](https://github.com/Jesseman-418/Contact-Tracing-using-Ball-tree-Algorithm) uses BallTree nearest-neighbour search to identify close contacts in time-stamped campus location data. I co-authored the [IEEE ICNWC 2024 paper](https://doi.org/10.1109/ICNWC60771.2024.10537381).
