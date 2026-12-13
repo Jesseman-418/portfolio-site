@@ -33,13 +33,14 @@ html.stream.tracking:has(:is(a,button,.project):hover) #crest-cursor{visibility:
 html.stream:has(:is(a,button,.project):hover) #crest-cursor::before{display:none}
 html.stream:has(:is(a,button,.project):hover) #crest-cursor svg{display:block;width:24px;transform:translate(10px,18px)}
 header,main,footer{position:relative}
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:25px 0;font-size:15px;z-index:2}
+header{display:grid;grid-template-columns:1fr auto 1fr;column-gap:16px;align-items:center;padding:25px 0;font-size:15px;z-index:2}
 .brand{justify-self:start;font-size:33px;font-weight:700;letter-spacing:-.09em}.brand span{color:var(--brand)}
 nav,.actions,.controls,.actions a,.contact-link{display:flex;align-items:center}
 nav{background:#1c1c21cc;border-radius:32px;border:1px solid #ffffff10;padding:4px}
 nav a{padding:8px 21px;border-radius:25px;color:#d9d8e1}
 nav a:hover{background:var(--brand);color:#151415}
-.contact-link{gap:12px;justify-self:end;padding:10px 19px;border-radius:30px}
+.header-actions{display:flex;justify-self:end;align-items:center;gap:10px}
+.contact-link{gap:12px;padding:10px 19px;border-radius:30px}
 .hero{position:relative;display:grid;place-items:center;overflow:hidden;min-height:clamp(490px,65vh,715px);padding:55px 0 78px;text-align:center}
 #waves{position:absolute;mask-image:linear-gradient(transparent,#000 15%,#000 78%,transparent)}
 .content{position:relative;width:95%;display:grid;justify-items:center}
@@ -112,8 +113,13 @@ footer p{margin-top:22px;max-width:60ch}
 .glow:nth-child(even):after{animation-delay:-3s}
 .glow:hover{box-shadow:0 0 28px #b79afa19}
 @keyframes border-light{to{--angle:360deg}}
+@media(min-width:801px) and (max-width:1100px){
+  header{grid-template-columns:auto 1fr auto}
+  nav{justify-self:center}
+  .contact-link{padding-inline:15px;gap:8px}
+}
 @media(max-width:1023px){.project{height:200px}.skill-row{grid-template-columns:160px 1fr}.columns{gap:15px}.gallery{gap:42px}nav a{padding:7px 13px}}
-@media(max-width:800px){header{grid-template-columns:1fr 1fr;row-gap:20px;padding-bottom:0}nav{grid-area:2/1/3/3;justify-self:center}.hero{padding:50px 0}.columns,.paper,.skill-row{grid-template-columns:1fr}.paper .actions{flex-direction:row}.paper{gap:24px}.skill-row{gap:24px;padding:20px 0}.gallery{gap:30px}.intro{max-width:85%;font-size:16px}h1 em{display:block;font-size:1em;margin-top:-.18em}h1{font-size:clamp(68px,14vw,100px)}}
+@media(max-width:800px){header{grid-template-columns:1fr auto;row-gap:20px;padding-bottom:0}nav{grid-area:2/1/3/3;justify-self:center}.hero{padding:50px 0}.columns,.paper,.skill-row{grid-template-columns:1fr}.paper .actions{flex-direction:row}.paper{gap:24px}.skill-row{gap:24px;padding:20px 0}.gallery{gap:30px}.intro{max-width:85%;font-size:16px}h1 em{display:block;font-size:1em;margin-top:-.18em}h1{font-size:clamp(68px,14vw,100px)}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:after{animation:none!important;transition:none!important}}
 
 /* Club colours are reserved for light, motion and the crest. */
@@ -180,7 +186,8 @@ html:has(#project-details[open]){overflow:hidden}
   .wrap{width:89%}
   header{padding-top:16px;row-gap:14px}
   .brand{font-size:30px;align-content:center}
-  .contact-link{padding:9px 15px;font-size:14px}
+  .header-actions{gap:7px}
+  .contact-link{padding:9px clamp(11px,3.6vw,15px);gap:8px;font-size:14px}
   nav{width:100%;justify-content:space-evenly;padding:2px}
   nav a{flex:auto;font-size:clamp(12px,3.55vw,15px);padding:0 3px}
   .hero{min-height:0;padding:clamp(38px,6svh,62px) 0 40px;grid-template-columns:minmax(0,1fr)}

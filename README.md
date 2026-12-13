@@ -1,10 +1,10 @@
 # Jesseman Devamirtham N.
 
-**Applied AI & Machine Learning Engineer · Chennai, India**
+**Applied AI Engineer · Chennai, India**
 
-[Visit my portfolio](https://jesseman-dev.vercel.app/) · [Read my IEEE paper](https://doi.org/10.1109/ICNWC60771.2024.10537381) · [Connect on LinkedIn](https://www.linkedin.com/in/njd-jesse/)
+[Visit my portfolio](https://jesseman-dev.vercel.app/) · [View my CV](https://drive.google.com/file/d/1lSCdRc2wIfbCFMpFimnP5gqeXA-EAFde/view) · [Read my IEEE paper](https://doi.org/10.1109/ICNWC60771.2024.10537381) · [Connect on LinkedIn](https://www.linkedin.com/in/njd-jesse/)
 
-I build retrieval systems that show their sources, environments for evaluating AI agents, and APIs that flag uncertain predictions. I’m looking for AI-native engineering roles where I can own a feature from the first experiment through deployment.
+I build retrieval systems that show their sources, environments for evaluating AI agents, and APIs that flag uncertain predictions. I started in full-stack development. Today I use that experience to take AI features from an experiment to an API and a working interface.
 
 ## Selected AI projects
 
